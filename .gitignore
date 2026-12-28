@@ -6,3 +6,6 @@ crash.log
 override.tf
 override.tf.json
 .DS_Store
+portal/.venv/
+portal/**/__pycache__/
+portal/backend/cache/
