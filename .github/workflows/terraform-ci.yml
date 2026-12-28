@@ -31,13 +31,15 @@ jobs:
           tflint_version: v0.66.0
 
       - name: TFLint init
-        run: tflint --init --config=.tflint.hcl
+        run: tflint --init
         env:
+          TFLINT_CONFIG_FILE: ${{ github.workspace }}/.tflint.hcl
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: TFLint
-        run: tflint --recursive --config=.tflint.hcl
+        run: tflint --recursive
         env:
+          TFLINT_CONFIG_FILE: ${{ github.workspace }}/.tflint.hcl
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Python
