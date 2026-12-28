@@ -254,3 +254,19 @@ fakecloud Up 2 hours
     ]
 }
 
+
+### organizations list-accounts
+{
+    "Accounts": [
+        {
+            "Id": "123456789012",
+            "Arn": "arn:aws:organizations::123456789012:account/o-6a3499814c/123456789012",
+            "Email": "123456789012@example.com",
+            "Name": "Account 123456789012",
+            "Status": "ACTIVE",
+            "JoinedMethod": "INVITED",
+            "JoinedTimestamp": "2026-12-28T09:43:49+00:00"
+        }
+    ]
+}
+
