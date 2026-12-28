@@ -1,0 +1,91 @@
+name: Terraform CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Format + Validate + TFLint + Checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Terraform fmt -check
+        run: terraform fmt -check -recursive
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.66.0
+
+      - name: TFLint init
+        run: tflint --init --config=.tflint.hcl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: TFLint
+        run: tflint --recursive --config=.tflint.hcl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Checkov
+        run: pip install checkov
+
+      - name: Checkov
+        run: checkov -d . --framework terraform --soft-fail
+
+  plan:
+    name: Terraform plan against fakecloud
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Start fakecloud
+        run: |
+          docker run -d --name fakecloud -p 4566:4566 ghcr.io/faiscadev/fakecloud:latest
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4566/_fakecloud/health > /dev/null; then
+              echo "fakecloud ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "fakecloud did not start in 30s"
+          exit 1
+
+      - name: Terraform init (envs/dev)
+        working-directory: envs/dev
+        run: terraform init -backend=false
+
+      - name: Terraform validate (envs/dev)
+        working-directory: envs/dev
+        run: terraform validate
+
+      - name: Terraform plan (envs/dev)
+        working-directory: envs/dev
+        env:
+          NO_PROXY: "localhost,127.0.0.1"
+          TF_IN_AUTOMATION: "1"
+        run: terraform plan -no-color -input=false
