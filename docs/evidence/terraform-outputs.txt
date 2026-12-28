@@ -1,0 +1,256 @@
+﻿==========================================================
+Project 2 evidence - captured 2026-12-28 17:00:09
+Emulator: fakecloud 0.52.0 (docker container 'fakecloud')
+==========================================================
+
+### terraform output
+cloudtrail_arn = "arn:aws:cloudtrail:ap-south-1:123456789012:trail/org-trail-dev"
+config_recorder_name = "org-config-recorder-dev"
+deploy_role_arns = {
+  "dev" = "arn:aws:iam::123456789012:role/gha-deploy-dev"
+  "prod" = "arn:aws:iam::123456789012:role/gha-deploy-prod"
+}
+log_archive_bucket_arn = "arn:aws:s3:::log-archive-dev-123456789012"
+oidc_provider_arn = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+organization_id = "o-6a3499814c"
+ou_ids = {
+  "Dev" = "ou-935b066470aa-204a7186"
+  "Prod" = "ou-935b066470aa-0f50dd78"
+  "Sandbox" = "ou-935b066470aa-54676296"
+  "Security" = "ou-935b066470aa-501ece6c"
+  "Staging" = "ou-935b066470aa-ee9449db"
+}
+root_id = "r-935b066470aa"
+scp_ids = {
+  "deny-public-s3" = "p-b9d10b66"
+  "deny-root" = "p-2d32f643"
+  "region-lock" = "p-9410de39"
+  "require-tags" = "p-7f675467"
+}
+
+### docker ps --filter name=fakecloud
+fakecloud Up 2 hours
+
+### organizations list-roots
+{
+    "Roots": [
+        {
+            "Id": "r-935b066470aa",
+            "Arn": "arn:aws:organizations::123456789012:root/o-6a3499814c/r-935b066470aa",
+            "Name": "Root",
+            "PolicyTypes": [
+                {
+                    "Type": "SERVICE_CONTROL_POLICY",
+                    "Status": "ENABLED"
+                }
+            ]
+        }
+    ]
+}
+
+### organizations list-organizational-units-for-parent --parent-id r-935b066470aa
+{
+    "OrganizationalUnits": [
+        {
+            "Id": "ou-935b066470aa-0f50dd78",
+            "Arn": "arn:aws:organizations::123456789012:ou/o-6a3499814c/ou-935b066470aa-0f50dd78",
+            "Name": "Prod"
+        },
+        {
+            "Id": "ou-935b066470aa-204a7186",
+            "Arn": "arn:aws:organizations::123456789012:ou/o-6a3499814c/ou-935b066470aa-204a7186",
+            "Name": "Dev"
+        },
+        {
+            "Id": "ou-935b066470aa-501ece6c",
+            "Arn": "arn:aws:organizations::123456789012:ou/o-6a3499814c/ou-935b066470aa-501ece6c",
+            "Name": "Security"
+        },
+        {
+            "Id": "ou-935b066470aa-54676296",
+            "Arn": "arn:aws:organizations::123456789012:ou/o-6a3499814c/ou-935b066470aa-54676296",
+            "Name": "Sandbox"
+        },
+        {
+            "Id": "ou-935b066470aa-ee9449db",
+            "Arn": "arn:aws:organizations::123456789012:ou/o-6a3499814c/ou-935b066470aa-ee9449db",
+            "Name": "Staging"
+        }
+    ]
+}
+
+### organizations list-policies --filter SERVICE_CONTROL_POLICY
+{
+    "Policies": [
+        {
+            "Id": "p-FullAWSAccess",
+            "Arn": "arn:aws:organizations::aws:policy/service_control_policy/p-FullAWSAccess",
+            "Name": "FullAWSAccess",
+            "Description": "Allows access to every operation",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": true
+        },
+        {
+            "Id": "p-b9d10b66",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-b9d10b66",
+            "Name": "deny-public-s3",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        },
+        {
+            "Id": "p-2d32f643",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-2d32f643",
+            "Name": "deny-root",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        },
+        {
+            "Id": "p-9410de39",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-9410de39",
+            "Name": "region-lock",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        },
+        {
+            "Id": "p-7f675467",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-7f675467",
+            "Name": "require-tags",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        }
+    ]
+}
+
+### organizations list-policies-for-target --target-id ou-935b066470aa-204a7186 (Dev OU)
+{
+    "Policies": [
+        {
+            "Id": "p-b9d10b66",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-b9d10b66",
+            "Name": "deny-public-s3",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        },
+        {
+            "Id": "p-2d32f643",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-2d32f643",
+            "Name": "deny-root",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        },
+        {
+            "Id": "p-9410de39",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-9410de39",
+            "Name": "region-lock",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        },
+        {
+            "Id": "p-7f675467",
+            "Arn": "arn:aws:organizations::123456789012:policy/o-6a3499814c/service_control_policy/p-7f675467",
+            "Name": "require-tags",
+            "Description": "",
+            "Type": "SERVICE_CONTROL_POLICY",
+            "AwsManaged": false
+        }
+    ]
+}
+
+### iam list-open-id-connect-providers
+{
+    "OpenIDConnectProviderList": [
+        {
+            "Arn": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+        }
+    ]
+}
+
+### iam list-roles (gha-deploy*)
+-----------------------------------------------------------------------
+|                              ListRoles                              |
++------------------+--------------------------------------------------+
+|  gha-deploy-dev  |  arn:aws:iam::123456789012:role/gha-deploy-dev   |
+|  gha-deploy-prod |  arn:aws:iam::123456789012:role/gha-deploy-prod  |
++------------------+--------------------------------------------------+
+
+### iam get-role gha-deploy-dev (trust policy)
+{
+    "Statement": [
+        {
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+                "StringEquals": {
+                    "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+                },
+                "StringLike": {
+                    "token.actions.githubusercontent.com:sub": [
+                        "repo:patil-vidyasagar/project2-terraform-aws-landing-zone:environment:dev",
+                        "repo:patil-vidyasagar/project2-terraform-aws-landing-zone:ref:refs/heads/main"
+                    ]
+                }
+            },
+            "Effect": "Allow",
+            "Principal": {
+                "Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+            }
+        }
+    ],
+    "Version": "2012-10-17"
+}
+
+### s3 ls
+2026-12-28 09:43:49 log-archive-dev-123456789012
+
+### cloudtrail describe-trails
+{
+    "trailList": [
+        {
+            "Name": "org-trail-dev",
+            "S3BucketName": "log-archive-dev-123456789012",
+            "IncludeGlobalServiceEvents": true,
+            "IsMultiRegionTrail": true,
+            "HomeRegion": "ap-south-1",
+            "TrailARN": "arn:aws:cloudtrail:ap-south-1:123456789012:trail/org-trail-dev",
+            "LogFileValidationEnabled": true,
+            "HasCustomEventSelectors": false,
+            "HasInsightSelectors": false,
+            "IsOrganizationTrail": false
+        }
+    ]
+}
+
+### configservice describe-configuration-recorders
+{
+    "ConfigurationRecorders": [
+        {
+            "name": "org-config-recorder-dev",
+            "roleARN": "arn:aws:iam::123456789012:role/config-recorder-role-dev",
+            "recordingGroup": {
+                "allSupported": true,
+                "includeGlobalResourceTypes": true
+            }
+        }
+    ]
+}
+
+### configservice describe-delivery-channels
+{
+    "DeliveryChannels": [
+        {
+            "name": "org-config-channel-dev",
+            "s3BucketName": "log-archive-dev-123456789012",
+            "s3KeyPrefix": "config",
+            "configSnapshotDeliveryProperties": {
+                "deliveryFrequency": "Six_Hours"
+            }
+        }
+    ]
+}
+
