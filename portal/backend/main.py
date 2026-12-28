@@ -8,6 +8,7 @@ from urllib.parse import unquote
 import boto3
 import requests
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 FAKECLOUD_URL = "http://localhost:4566"
 REGION = "ap-south-1"
@@ -394,3 +395,7 @@ def oidc():
     }
     _cache_write("oidc", payload)
     return payload
+
+
+FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
+app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

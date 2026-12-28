@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AWS Landing Zone Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>AWS Landing Zone Portal</h1>
+      <p class="sub">Project 2 — Terraform multi-account landing zone · fakecloud emulator</p>
+    </div>
+    <div class="topbar-right">
+      <span id="health-pill" class="pill pill-muted">checking…</span>
+      <button id="refresh-btn" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>Organization</h2>
+        <span id="org-meta" class="meta"></span>
+      </div>
+      <div id="org-root"></div>
+      <div id="org-ous" class="grid grid-ous"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>SCP guardrails</h2>
+        <span class="meta">Service Control Policies attached to every OU</span>
+      </div>
+      <div id="scps" class="stack"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Account baseline</h2>
+        <span class="meta">Logging · audit · config</span>
+      </div>
+      <div id="baseline" class="grid grid-3"></div>
+      <div id="detection" class="detection"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>GitHub OIDC federation</h2>
+        <span class="meta">Keyless CI to AWS</span>
+      </div>
+      <div id="oidc-provider"></div>
+      <div id="oidc-roles" class="grid grid-2"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>patil-vidyasagar / project2-terraform-aws-landing-zone</span>
+    <span id="last-updated"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
