@@ -119,3 +119,25 @@ Checkov runs --soft-fail in CI so policy findings are reported but do not block;
 SCPs cannot inspect S3 bucket policy JSON, so deny-public-s3 covers ACL and PublicAccessBlock paths only.
 
 No remote state backend — local .tfstate only (ignored by git).
+---
+
+## Portal (local dashboard)
+
+FastAPI backend + vanilla HTML/CSS/JS dashboard on http://127.0.0.1:8000/. Reads Terraform outputs and queries fakecloud live via boto3.
+
+### Run
+
+- Start fakecloud: `docker start fakecloud`
+- Start backend: run `portal/.venv/Scripts/python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000` in `portal/backend`
+- Open: http://127.0.0.1:8000/
+
+### Endpoints
+
+- `GET /api/health` - portal + fakecloud reachability
+- `GET /api/org` - root, 5 OUs, SCPs with decoded JSON, attachment matrix
+- `GET /api/baseline` - S3 log archive, CloudTrail, Config recorder/channel
+- `GET /api/oidc` - OIDC provider, gha-deploy-* roles, trust subjects, inline policies
+
+Cached fallback: `portal/backend/cache/<name>.json` (amber banner when fakecloud is offline).
+
+Screenshot: `docs/screenshots/portal-dashboard.png`
